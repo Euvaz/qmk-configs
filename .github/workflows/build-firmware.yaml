@@ -1,0 +1,22 @@
+---
+name: Build firmware
+
+on:
+  pull_request:
+    branches:
+      - master
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write # The called workflow requests it, and GitHub rejects the run otherwise.
+
+jobs:
+  build:
+    name: QMK userspace
+    uses: qmk/.github/.github/workflows/qmk_userspace_build.yml@01daf5113fa50804558f21cc074ab99ba84ddeaf
+    with:
+      qmk_repo: qmk/qmk_firmware
+      qmk_ref: 1e340cd59c1012d5f4d48b483b5c14e3e99b2bc3
